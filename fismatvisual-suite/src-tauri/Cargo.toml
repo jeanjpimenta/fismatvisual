@@ -5,7 +5,7 @@ description = "FisMat Visual App Suite — Hub e Atualizador de Aplicativos de F
 authors = ["Jean Pimenta <jean.pimenta@protonmail.com>", "FisMat Visual"]
 license = "GPL-3.0-or-later"
 homepage = "https://fismatvisual.com.br"
-repository = "https://github.com/jeanjpimenta/fismatvisual-suite"
+repository = "https://github.com/jeanjpimenta/fismatvisual"
 edition = "2021"
 
 [build-dependencies]

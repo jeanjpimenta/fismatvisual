@@ -87,7 +87,7 @@ interface CacheInfo {
   total_bytes: number;
 }
 
-const GITHUB_REPO_URL = 'https://github.com/jeanjpimenta/fismatvisual-suite';
+const GITHUB_REPO_URL = 'https://github.com/jeanjpimenta/fismatvisual';
 const DEFAULT_MANIFEST_URL = `${GITHUB_REPO_URL}/releases/latest/download/suite-manifest.json`;
 
 const THEME_KEY = 'fismatvisual_suite_theme_v1';

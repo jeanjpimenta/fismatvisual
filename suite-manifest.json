@@ -3,9 +3,9 @@
   "updatedAt": "2026-12-15T11:25:00Z",
   "suite": {
     "latestVersion": "1.0.0",
-    "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
+    "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
     "installerFile": "FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
-    "msiUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
+    "msiUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
     "msiFile": "FisMat-Visual-Suite_1.0.0_x64_en-US.msi"
   },
   "apps": [
@@ -18,7 +18,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#3730A3",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat.Funcoes_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat.Funcoes_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat.Funcoes_0.1.0_x64_en-US.msi",
       "changelog": "v0.1.0: Lançamento inicial em PT-BR com Three.js, 10 presets, parser matemático, curvas de nível e modo apresentação.",
       "comingSoon": false
@@ -32,7 +32,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#D97706",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Mecanica_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Mecanica_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Mecanica_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: mecânica clássica e dinâmica orbital interativa.",
       "comingSoon": true
@@ -46,7 +46,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#0D9488",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Ondas_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Ondas_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Ondas_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: fenômenos ondulatórios e física quântica visual.",
       "comingSoon": true
@@ -60,7 +60,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#0284C7",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Eletro_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Eletro_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Eletro_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: eletrostática, magnetostática e equações de Maxwell.",
       "comingSoon": true
@@ -74,7 +74,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#3730A3",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Hiperespaco_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Hiperespaco_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Hiperespaco_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: laboratório interativo de 4ª dimensão e politopos regulares.",
       "comingSoon": true
@@ -88,7 +88,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#7C3AED",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Variedades_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Variedades_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Variedades_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: geometria diferencial e topologia interativa.",
       "comingSoon": true
@@ -102,7 +102,7 @@
       "latestVersion": "0.1.0",
       "updatedAt": "15 de dez. de 2026",
       "accentColor": "#059669",
-      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual-suite/releases/latest/download/FisMat-Fractais_0.1.0_x64_en-US.msi",
+      "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Fractais_0.1.0_x64_en-US.msi",
       "installerFile": "FisMat-Fractais_0.1.0_x64_en-US.msi",
       "changelog": "Módulo planejado: sistemas dinâmicos, fractais e cálculo multivariável.",
       "comingSoon": true
