@@ -11,6 +11,7 @@ use tauri::{AppHandle, Emitter};
 use std::os::windows::process::CommandExt;
 
 fn silent_command(program: &str) -> Command {
+    #[allow(unused_mut)]
     let mut cmd = Command::new(program);
     #[cfg(target_os = "windows")]
     cmd.creation_flags(0x08000000);
@@ -380,6 +381,7 @@ async fn download_and_run_installer(
 
         #[cfg(target_os = "linux")]
         {
+            let _ = silent;
             let lower = file_name.to_lowercase();
             let dest_str = dest_path.to_string_lossy().to_string();
             if lower.ends_with(".deb") {
