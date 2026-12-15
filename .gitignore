@@ -3,11 +3,19 @@ node_modules/
 dist/
 dist-ssr/
 *.local
+*.tsbuildinfo
 
 # Rust / Tauri build artifacts
 target/
 **/src-tauri/target/
 **/src-tauri/gen/
+
+# IDE & Workspace files
+.vscode/
+*.code-workspace
+
+# Draft / superseded assets
+assets/matvisual-*
 
 # Cache & temp
 *.part
