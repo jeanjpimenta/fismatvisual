@@ -53,6 +53,9 @@ jobs:
 
   build-linux:
     runs-on: ubuntu-22.04
+    env:
+      NO_STRIP: 'true'
+      APPIMAGE_EXTRACT_AND_RUN: '1'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
