@@ -1,0 +1,192 @@
+name: Build & Publish FisMat Visual Releases
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build FisMat Visual App Suite (Windows)
+        working-directory: fismatvisual-suite
+        run: |
+          npm install
+          npx tauri build --bundles msi,nsis
+
+      - name: Build FisMat Funcoes (Windows)
+        working-directory: Matematica/fismat-funcoes
+        run: |
+          npm install
+          npx tauri build --bundles msi,nsis
+
+      - name: Collect Windows bundles
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-windows/suite, dist-windows/fismat-funcoes | Out-Null
+          Copy-Item fismatvisual-suite/src-tauri/target/release/bundle/msi/*.msi dist-windows/suite/ -ErrorAction SilentlyContinue
+          Copy-Item fismatvisual-suite/src-tauri/target/release/bundle/nsis/*.exe dist-windows/suite/ -ErrorAction SilentlyContinue
+          Copy-Item Matematica/fismat-funcoes/src-tauri/target/release/bundle/msi/*.msi dist-windows/fismat-funcoes/ -ErrorAction SilentlyContinue
+          Copy-Item Matematica/fismat-funcoes/src-tauri/target/release/bundle/nsis/*.exe dist-windows/fismat-funcoes/ -ErrorAction SilentlyContinue
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-bundles
+          path: dist-windows/
+
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Linux Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build FisMat Visual App Suite (Linux)
+        working-directory: fismatvisual-suite
+        run: |
+          npm install
+          npx tauri build --bundles deb,appimage
+
+      - name: Build FisMat Funcoes (Linux)
+        working-directory: Matematica/fismat-funcoes
+        run: |
+          npm install
+          npx tauri build --bundles deb,appimage
+
+      - name: Collect Linux bundles
+        run: |
+          mkdir -p dist-linux/suite dist-linux/fismat-funcoes
+          cp fismatvisual-suite/src-tauri/target/release/bundle/deb/*.deb dist-linux/suite/ || true
+          cp fismatvisual-suite/src-tauri/target/release/bundle/appimage/*.AppImage dist-linux/suite/ || true
+          cp Matematica/fismat-funcoes/src-tauri/target/release/bundle/deb/*.deb dist-linux/fismat-funcoes/ || true
+          cp Matematica/fismat-funcoes/src-tauri/target/release/bundle/appimage/*.AppImage dist-linux/fismat-funcoes/ || true
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-bundles
+          path: dist-linux/
+
+  publish-release:
+    needs: [build-windows, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Download Windows bundles
+        uses: actions/download-artifact@v8
+        with:
+          name: windows-bundles
+          path: release-assets/windows
+
+      - name: Download Linux bundles
+        uses: actions/download-artifact@v8
+        with:
+          name: linux-bundles
+          path: release-assets/linux
+
+      - name: Flatten release assets and generate suite-manifest.json
+        run: |
+          mkdir -p release-files
+          find release-assets -type f -exec cp {} release-files/ \;
+          python3 - << 'EOF'
+          import json, os, glob
+          from datetime import datetime, timezone
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ.get("GITHUB_REF_NAME", "v1.0.0")
+          base_url = f"https://github.com/{repo}/releases/download/{tag}"
+
+          def find_one(folder, ext):
+              files = sorted(glob.glob(f"release-assets/*/{folder}/*{ext}"))
+              return os.path.basename(files[0]) if files else None
+
+          def pkg_fields(folder):
+              msi = find_one(folder, ".msi")
+              exe = find_one(folder, ".exe")
+              deb = find_one(folder, ".deb")
+              appimg = find_one(folder, ".AppImage")
+              d = {
+                  "installerFile": msi or exe or deb or appimg or "",
+                  "installerUrl": f"{base_url}/{msi or exe or deb or appimg}" if (msi or exe or deb or appimg) else "",
+              }
+              if msi:
+                  d["msiFile"] = msi
+                  d["msiUrl"] = f"{base_url}/{msi}"
+              if exe:
+                  d["exeFile"] = exe
+                  d["exeUrl"] = f"{base_url}/{exe}"
+              if deb:
+                  d["debFile"] = deb
+                  d["debUrl"] = f"{base_url}/{deb}"
+              if appimg:
+                  d["appImageFile"] = appimg
+                  d["appImageUrl"] = f"{base_url}/{appimg}"
+              return d
+
+          with open("suite-manifest.json", "r", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          manifest["updatedAt"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          suite_ver = tag.lstrip("v") if tag.startswith("v") else manifest["suite"]["latestVersion"]
+          manifest["suite"] = {
+              "latestVersion": suite_ver,
+              **pkg_fields("suite")
+          }
+
+          for app in manifest.get("apps", []):
+              if app["id"] == "fismat-funcoes":
+                  fields = pkg_fields("fismat-funcoes")
+                  if fields["installerFile"]:
+                      app.update(fields)
+                      app["comingSoon"] = False
+
+          with open("release-files/suite-manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2, ensure_ascii=False)
+          EOF
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-files/*

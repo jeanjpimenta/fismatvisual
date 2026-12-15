@@ -1,0 +1,106 @@
+{
+  "appTitle": "Explorador de Funções",
+  "appSubtitle": "FisMat Visual · Cálculo Multivariável",
+  "present": "Apresentar",
+  "exitPresent": "Sair da apresentação (Esc)",
+  "equationsOverlay": "Equações",
+  "themeLight": "Claro Confortável",
+  "themeDark": "Escuro Espacial",
+  "language": "Idioma",
+  "camPerspective": "Perspectiva",
+  "camTop": "Topo",
+  "camSide": "Lateral",
+  "camFocusP": "Focar P",
+  "camReset": "Resetar Vista",
+  "verticalScale": "escala vertical",
+  "sidebarIntro": "Uma equação z = f(x, y) atribui uma altura a cada ponto do plano. Desenhar todas essas alturas de uma só vez forma uma superfície.",
+  "secChooseFunction": "ESCOLHER FUNÇÃO",
+  "customBadge": "Personalizada",
+  "customExprLabel": "Função personalizada z = f(x, y)",
+  "customExprHint": "Pressione Enter para aplicar",
+  "syntaxTitle": "Sintaxe: o que você pode digitar",
+  "syntaxBodyVars": "Variáveis: x, y · Parâmetros livres: a, b, c · Constantes: pi (π), e",
+  "syntaxBodyOps": "Operadores: + − * / ^, parênteses e multiplicação implícita (ex.: 2x ou sen(x)cos(y)).",
+  "syntaxBodyFuncs": "Funções: sqrt, exp, ln/log, sen/sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, abs.",
+  "syntaxBodyNote": "Obs.: notação científica como 1e-3 não é suportada; use 0.001.",
+  "secParameters": "PARÂMETROS",
+  "paramsEmptyHint": "Esta função não usa parâmetros livres. Digite a, b ou c em uma expressão personalizada (ex.: a*sen(b*x)*cos(c*y)) para liberar os controles deslizantes.",
+  "animateParamTitle": "Animar um parâmetro",
+  "animateTarget": "Parâmetro",
+  "animateFrom": "De",
+  "animateTo": "Até",
+  "animateSpeed": "Velocidade (ciclos/s)",
+  "animateStart": "Animar",
+  "animateStop": "Pausar",
+  "secSelectedPoint": "PONTO SELECIONADO P",
+  "clickSurfaceHint": "clique na superfície",
+  "domainLabel": "domínio",
+  "undefinedVal": "indefinido",
+  "secDomain": "DOMÍNIO DO GRÁFICO",
+  "zoomIn": "Aproximar",
+  "zoomOut": "Afastar",
+  "secLayers": "CAMADAS",
+  "colorHeight": "Cores por altura",
+  "colorJade": "Jade sólido",
+  "layerSolid": "Superfície sólida",
+  "layerWireframe": "Malha (Wireframe)",
+  "layerAxes": "Eixos",
+  "layerGrid": "Grade no plano xy",
+  "layerContours": "Curvas de nível",
+  "howMadeTitle": "Como a superfície é construída",
+  "howMadeBody": "A superfície é amostrada em uma grade regular ligada por triângulos. Pontos indefinidos (como raiz de número negativo, ln(0) ou divisão por zero) são omitidos sem ligar lacunas, e o eixo vertical é reescalado automaticamente para caber na tela.",
+  "errEmpty": "Digite uma expressão para f(x, y).",
+  "errUnexpected": "Expressão inválida ou incompleta. A superfície mantém a última função válida.",
+  "presets": {
+    "gaussianWave": {
+      "name": "Gaussiana + onda",
+      "desc": "Um pico suave em forma de sino modulado por uma oscilação senoidal em y.",
+      "detail": "Combina decaimento exponencial rápido longe da origem com ondulação periódica."
+    },
+    "gaussianHill": {
+      "name": "Colina gaussiana",
+      "desc": "Distribuição normal bidimensional clássica centrada na origem.",
+      "detail": "Atinge o máximo em (0, 0) e decai suavemente em todas as direções."
+    },
+    "paraboloid": {
+      "name": "Paraboloide",
+      "desc": "Superfície quadrática convexa em forma de tigela.",
+      "detail": "Todas as seções verticais são parábolas e as curvas de nível são circunferências."
+    },
+    "saddle": {
+      "name": "Sela",
+      "desc": "Paraboloide hiperbólico com curvaturas opostas nos eixos x e y.",
+      "detail": "A origem é um ponto de sela: mínimo ao longo de x e máximo ao longo de y."
+    },
+    "sinusoidal": {
+      "name": "Paisagem senoidal",
+      "desc": "Grade periódica de picos e vales formada por sen(x)·cos(y).",
+      "detail": "Útil para observar múltiplos máximos, mínimos e pontos de sela regulares."
+    },
+    "mexicanHat": {
+      "name": "Chapéu mexicano",
+      "desc": "Função radial simétrica tipo sinc / onda amortecida.",
+      "detail": "Possui um pico central cercado por um vale circular e anéis atenuados."
+    },
+    "rosenbrock": {
+      "name": "Rosenbrock",
+      "desc": "Função clássica de otimização com vale parabólico estreito e curvo.",
+      "detail": "O mínimo global fica em (1, 1) dentro de um desfiladeiro alongado."
+    },
+    "himmelblau": {
+      "name": "Himmelblau",
+      "desc": "Superfície multimodal com quatro mínimos locais idênticos.",
+      "detail": "Clássico de cálculo e otimização para testar convergência."
+    },
+    "ripple": {
+      "name": "Ondulação (Ripple)",
+      "desc": "Ondas circulares concêntricas que decaem com a distância r.",
+      "detail": "Modela interferência radial e propagação a partir da origem."
+    },
+    "parametricWave": {
+      "name": "Onda paramétrica a·sen(bx)·cos(cy)",
+      "desc": "Onda controlada pelos parâmetros livres a, b e c.",
+      "detail": "Altere os controles deslizantes ou anime um parâmetro para ver a frequência e amplitude mudarem."
+    }
+  }
+}

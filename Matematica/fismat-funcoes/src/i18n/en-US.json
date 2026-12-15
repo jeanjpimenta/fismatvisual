@@ -1,0 +1,106 @@
+{
+  "appTitle": "Function Explorer",
+  "appSubtitle": "FisMat Visual · Multivariable Calculus",
+  "present": "Present",
+  "exitPresent": "Exit presentation (Esc)",
+  "equationsOverlay": "Equations",
+  "themeLight": "Soft Light",
+  "themeDark": "Deep Space Dark",
+  "language": "Language",
+  "camPerspective": "Perspective",
+  "camTop": "Top",
+  "camSide": "Side",
+  "camFocusP": "Focus P",
+  "camReset": "Reset view",
+  "verticalScale": "vertical scale",
+  "sidebarIntro": "An equation z = f(x, y) assigns a height to every point of the plane. Drawing all those heights at once gives a surface.",
+  "secChooseFunction": "CHOOSE A FUNCTION",
+  "customBadge": "Custom",
+  "customExprLabel": "Custom function z = f(x, y)",
+  "customExprHint": "Press Enter to apply",
+  "syntaxTitle": "Syntax: what you can type",
+  "syntaxBodyVars": "Variables: x, y · Free parameters: a, b, c · Constants: pi (π), e",
+  "syntaxBodyOps": "Operators: + − * / ^, parentheses, and implicit multiplication (e.g. 2x or sin(x)cos(y)).",
+  "syntaxBodyFuncs": "Functions: sqrt, exp, ln/log, sin/sen, cos, tan, asin, acos, atan, sinh, cosh, tanh, abs.",
+  "syntaxBodyNote": "Note: scientific notation like 1e-3 is not supported; use 0.001.",
+  "secParameters": "PARAMETERS",
+  "paramsEmptyHint": "This function has no free parameters. Use a, b, or c in a custom expression (e.g. a*sin(b*x)*cos(c*y)) to unlock sliders.",
+  "animateParamTitle": "Animate a parameter",
+  "animateTarget": "Parameter",
+  "animateFrom": "From",
+  "animateTo": "To",
+  "animateSpeed": "Sweep speed (cycles/s)",
+  "animateStart": "Animate",
+  "animateStop": "Pause",
+  "secSelectedPoint": "SELECTED POINT P",
+  "clickSurfaceHint": "click the surface",
+  "domainLabel": "domain",
+  "undefinedVal": "undefined",
+  "secDomain": "PLOTTING DOMAIN",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "secLayers": "LAYERS",
+  "colorHeight": "Height colours",
+  "colorJade": "Plain jade",
+  "layerSolid": "Solid surface",
+  "layerWireframe": "Wireframe",
+  "layerAxes": "Axes",
+  "layerGrid": "xy-plane grid",
+  "layerContours": "Contour lines",
+  "howMadeTitle": "How the surface is made",
+  "howMadeBody": "The surface is sampled on a regular grid joined by triangles. Undefined values (such as sqrt of negative, ln(0), or division by zero) are dropped without bridging gaps, and the vertical axis is auto-rescaled to fit the view.",
+  "errEmpty": "Enter an expression for f(x, y).",
+  "errUnexpected": "Invalid or incomplete expression. The surface still shows the last valid function.",
+  "presets": {
+    "gaussianWave": {
+      "name": "Gaussian + wave",
+      "desc": "A smooth bell-shaped peak modulated by a sinusoidal wave along y.",
+      "detail": "Combines rapid exponential decay away from the origin with periodic ripples."
+    },
+    "gaussianHill": {
+      "name": "Gaussian hill",
+      "desc": "Classic 2D normal-like bell surface centered at the origin.",
+      "detail": "Peaks at (0, 0) and decays smoothly in every direction."
+    },
+    "paraboloid": {
+      "name": "Paraboloid",
+      "desc": "Convex quadratic bowl surface.",
+      "detail": "Vertical slices are parabolas and level curves are circles."
+    },
+    "saddle": {
+      "name": "Saddle",
+      "desc": "Hyperbolic paraboloid with opposite curvatures along x and y.",
+      "detail": "The origin is a saddle point: minimum along x and maximum along y."
+    },
+    "sinusoidal": {
+      "name": "Sinusoidal landscape",
+      "desc": "Periodic grid of peaks and valleys formed by sin(x)·cos(y).",
+      "detail": "Great for inspecting multiple local extrema and saddle points."
+    },
+    "mexicanHat": {
+      "name": "Mexican hat",
+      "desc": "Radially symmetric sinc-like damped wave surface.",
+      "detail": "Features a central peak surrounded by a circular trough and decaying rings."
+    },
+    "rosenbrock": {
+      "name": "Rosenbrock",
+      "desc": "Classic optimization test surface with a narrow curved valley.",
+      "detail": "Its global minimum sits at (1, 1) inside an elongated parabolic canyon."
+    },
+    "himmelblau": {
+      "name": "Himmelblau",
+      "desc": "Multimodal surface with four identical local minima.",
+      "detail": "Widely used in multivariable calculus and optimization benchmarks."
+    },
+    "ripple": {
+      "name": "Ripple",
+      "desc": "Concentric circular waves decaying with radial distance r.",
+      "detail": "Models radial wave propagation from the origin."
+    },
+    "parametricWave": {
+      "name": "Parametric wave a·sin(bx)·cos(cy)",
+      "desc": "Wave controlled by free parameters a, b, and c.",
+      "detail": "Adjust the sliders or animate a parameter to see frequency and amplitude change."
+    }
+  }
+}

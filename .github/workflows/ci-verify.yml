@@ -1,0 +1,46 @@
+name: CI Verify (FisMat Visual Suite)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Linux Tauri deps
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Build MatVisual Suite Frontend
+        working-directory: fismatvisual-suite
+        run: |
+          npm install
+          npm run build
+
+      - name: Check Rust Backend
+        working-directory: fismatvisual-suite
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+
+      - name: Build FisMat Funcoes Frontend
+        working-directory: Matematica/fismat-funcoes
+        run: |
+          npm install
+          npm run build
+
+      - name: Check FisMat Funcoes Rust Backend
+        working-directory: Matematica/fismat-funcoes
+        run: cargo check --manifest-path src-tauri/Cargo.toml
