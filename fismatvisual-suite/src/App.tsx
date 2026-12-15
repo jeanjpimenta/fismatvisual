@@ -97,6 +97,7 @@ const SORT_KEY = 'fismatvisual_suite_sort_v1';
 const CARD_ORDER_KEY = 'fismatvisual_suite_card_order_v1';
 const FMT_KEY = 'fismatvisual_suite_installer_fmt_v1';
 const TAB_KEY = 'fismatvisual_suite_active_tab_v1';
+const AUTOCHECK_MIN_KEY = 'fismatvisual_suite_autocheck_min_v1';
 
 const DEFAULT_APPS: SuiteAppEntry[] = [
   {
@@ -266,6 +267,10 @@ export default function App() {
   const [downloadDir, setDownloadDir] = useState<string>(
     () => localStorage.getItem(DOWNLOAD_DIR_KEY) || ''
   );
+  const [autoCheckMin, setAutoCheckMin] = useState<number>(() => {
+    const raw = Number(localStorage.getItem(AUTOCHECK_MIN_KEY));
+    return Number.isFinite(raw) && raw >= 0 ? raw : 15;
+  });
   const [cacheInfo, setCacheInfo] = useState<CacheInfo | null>(null);
   const [settingsTab, setSettingsTab] = useState<'general' | 'updates' | 'storage' | 'about'>('general');
   const [search, setSearch] = useState('');
@@ -388,6 +393,16 @@ export default function App() {
       void unlistenPromise.then((u) => u());
     };
   }, []);
+
+  useEffect(() => {
+    if (autoCheckMin <= 0) return;
+    const ms = autoCheckMin * 60 * 1000;
+    const timer = setInterval(() => {
+      void scanInstalled();
+      void checkUpdates(true);
+    }, ms);
+    return () => clearInterval(timer);
+  }, [autoCheckMin, manifestUrl]);
 
   const resolvePackage = (item: {
     installerUrl: string;
@@ -1085,6 +1100,25 @@ export default function App() {
                       className="ac-input"
                       value={manifestUrl}
                       onChange={(e) => setManifestUrl(e.target.value)}
+                    />
+                  </label>
+                  <label className="ac-settings-field">
+                    <span>
+                      {locale === 'pt-BR'
+                        ? 'Verificar atualizações automaticamente (minutos, 0 = manual)'
+                        : 'Auto-check for updates (minutes, 0 = manual)'}
+                    </span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={1440}
+                      className="ac-input"
+                      value={autoCheckMin}
+                      onChange={(e) => {
+                        const val = Math.max(0, Number(e.target.value) || 0);
+                        setAutoCheckMin(val);
+                        localStorage.setItem(AUTOCHECK_MIN_KEY, String(val));
+                      }}
                     />
                   </label>
                   <div className="ac-settings-row">
