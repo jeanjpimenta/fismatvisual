@@ -3,10 +3,10 @@
   "updatedAt": "2026-12-15T11:25:00Z",
   "suite": {
     "latestVersion": "1.0.0",
-    "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
-    "installerFile": "FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
-    "msiUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat-Visual-Suite_1.0.0_x64_en-US.msi",
-    "msiFile": "FisMat-Visual-Suite_1.0.0_x64_en-US.msi"
+    "installerUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat.Visual.Suite_1.0.0_x64_en-US.msi",
+    "installerFile": "FisMat.Visual.Suite_1.0.0_x64_en-US.msi",
+    "msiUrl": "https://github.com/jeanjpimenta/fismatvisual/releases/latest/download/FisMat.Visual.Suite_1.0.0_x64_en-US.msi",
+    "msiFile": "FisMat.Visual.Suite_1.0.0_x64_en-US.msi"
   },
   "apps": [
     {

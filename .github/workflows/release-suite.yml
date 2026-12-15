@@ -142,7 +142,7 @@ jobs:
 
           def find_one(folder, ext):
               files = sorted(glob.glob(f"release-assets/*/{folder}/*{ext}"))
-              return os.path.basename(files[0]) if files else None
+              return os.path.basename(files[0]).replace(" ", ".") if files else None
 
           def pkg_fields(folder):
               msi = find_one(folder, ".msi")

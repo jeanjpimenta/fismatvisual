@@ -305,10 +305,15 @@ async fn download_and_run_installer(
         let dest_path = dir.join(&file_name);
         let part_path = dir.join(format!("{}.part", file_name));
 
-        let resp = ureq::get(&url)
+        let safe_url = if url.contains("github.com/") {
+            url.replace(' ', ".").replace("%20", ".")
+        } else {
+            url.clone()
+        };
+        let resp = ureq::get(&safe_url)
             .set("User-Agent", "FisMatVisual-App-Suite/1.0")
             .call()
-            .map_err(|e| format!("Falha ao baixar {}: {}", file_name, e))?;
+            .map_err(|e| format!("Falha ao baixar {}: {} ({})", file_name, safe_url, e))?;
 
         let total = resp
             .header("Content-Length")
