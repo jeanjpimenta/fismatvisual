@@ -13,6 +13,7 @@ target/
 # IDE & Workspace files
 .vscode/
 *.code-workspace
+Skills/
 
 # Draft / superseded assets
 assets/matvisual-*
